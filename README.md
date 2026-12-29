@@ -1,3 +1,15 @@
+# BSRW — final Robotica V2 and preserved V1 history
+
+The final submission implementation is **[final_robotica_v2/](final_robotica_v2/)**, tag **bsrw-robotica-v2.0.0**. It includes native realized-work counters, exact-problem capture/replay, stopping-state analysis, budget-response and offline comparison/figure code. [中文最终版本说明](final_robotica_v2/README_ZH.md).
+
+The final V2 paper is *Realized Workload Evaluation and Stopping-State-Aware Budget Response Analysis for RGB-D SLAM Pose Optimization*. Its data/supporting records remain available on reasonable request. **WAIT28 online non-inferiority is NOT_ESTABLISHED.** Source publication does not change this finding.
+
+The earlier data-only V1 contents and licences below are preserved and refer to a different, earlier evidence set; do not pool those counts with V2. Main history and the release/current-experimental-code branch are retained. V2 derivative runtime has its own GPLv3/file-specific licensing in its subtree; earlier V1 files retain their original scope.
+
+---
+
+## Preserved V1 README
+
 # RGBD_SLAM_Realized_Work_Analysis
 
 Public reproducibility package for the data and offline analysis accompanying:

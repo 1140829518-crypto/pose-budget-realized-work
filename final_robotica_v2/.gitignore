@@ -1,0 +1,14 @@
+build/
+__pycache__/
+*.pyc
+*.so
+*.o
+*.pt
+*.onnx
+*.npz
+*.log
+DATA/
+RUNS/
+OUTPUT/
+.venv/
+.env

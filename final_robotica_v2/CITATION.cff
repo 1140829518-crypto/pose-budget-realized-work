@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript; no publication DOI is assigned here."
+authors:
+  - family-names: Dong
+    given-names: Jianing
+  - family-names: Wang
+    given-names: Chunyan
+title: "Realized Workload Evaluation and Stopping-State-Aware Budget Response Analysis for RGB-D SLAM Pose Optimization"
+type: software
+license: GPL-3.0-or-later
