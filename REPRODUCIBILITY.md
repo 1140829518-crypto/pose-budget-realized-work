@@ -1,85 +1,19 @@
-# Reproducibility guide
+# Reproducibility — select the manuscript version first
 
-## Reproduction levels
+## Current Robotica V2
 
-### Level 1: packaged offline analysis — verified
+For **Realized Workload Evaluation and Stopping-State-Aware Budget Response Analysis for RGB-D SLAM Pose Optimization**, use the fixed source directory [final_robotica_v2 at bsrw-robotica-v2.0.0](https://github.com/1140829518-crypto/pose-budget-realized-work/tree/bsrw-robotica-v2.0.0/final_robotica_v2), commit **`6d82e9d1fd454c2dd10f825ee232b7cc950c4aaa`**. Follow its English or Chinese README for dependencies, native build, capture/replay interfaces, environment contracts and evidence-tree layout. `SOURCE_IDENTITIES.csv` distinguishes frozen source identities from declared path/build portability changes, and `SHA256SUMS` verifies released files.
 
-Inputs:
+The V2 native/capture/replay source is supplied. External RGB-D inputs, vocabulary and original fixed-problem/run records are separate inputs; see [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md). A clone without those inputs does not reproduce all paper results. Historical multithreaded trajectories are not promised to be byte-identical in a different runtime environment. The release preparation used static checks; this documentation update runs no SLAM, solver, replay or scientific analysis.
 
-- `data/formal/FINAL_RESULTS.csv`
-- `data/formal/INVOCATION_RESULTS.csv`
-- `data/diagnostic/STOP_REASONS.csv`
-- `data/diagnostic/ITERATION_CONTRIBUTIONS.csv`
+V2 analysis separates 24 development from 16 held-out problems, the 160 problem–budget cells, 144 mechanism replays and online evidence (31,508 rounds; 7,877 pose-optimization calls). Six COUNT_ONLY cost runs belong to the 12 formal runs. WAIT28 online non-inferiority remains **NOT_ESTABLISHED**; fixed-graph agreement and the separate OFF natural-variation diagnostic do not replace that result. Prediction-error reductions are not measured SLAM runtime savings.
 
-Command:
+## Historical V1 offline reconstruction
 
-```bash
-MPLCONFIGDIR=/tmp/matplotlib-paper2 \
-python3 scripts/reproduce_analysis.py
-```
+The root command `python3 scripts/reproduce_analysis.py` reconstructs **V1 only**, from the repository's older packaged CSV files: 60 short-clip formal runs and 9,480 invocation rows. It is not the current Robotica V2 reproduction entry point. Its MIT analysis code and CC-licensed derived records retain their original scope.
 
-Verified with Python 3, NumPy 1.24.4, and Matplotlib 3.7.5. The script produced
-the checked-in contents of `generated/`. It validates:
+The complete earlier instructions, original commands, dependency versions, output names and interpretation limits are preserved verbatim in [docs/legacy_v1/REPRODUCIBILITY.md](docs/legacy_v1/REPRODUCIBILITY.md). Its statement that an instrumented runtime is not provided applies to that earlier V1 package, not to `final_robotica_v2`.
 
-- 60 formal runs;
-- four declared scenes and five declared budgets;
-- 9,480 invocation rows;
-- zero recorded tracking gaps;
-- separation of formal and diagnostic batches.
+## Integrity and immutable versions
 
-The regenerated PNG files use a pure white background, no decorative grid, and
-600 dpi output metadata.
-
-### Level 2: statistical audit — source data included
-
-`STATISTICAL_ROBUSTNESS.csv` contains run-level and scene-level estimates used
-by the manuscript's hierarchical audit. Repeated-scene intervals use runs as
-the repeat unit; single-run scenes do not receive invented confidence intervals.
-Invocation-level correlations are descriptive because adjacent invocations are
-not independent experimental repeats.
-
-The public script rebuilds core summaries and descriptive correlations. It does
-not rerun the 10,000-resample manuscript bootstrap; the audited bootstrap
-output is included as frozen data in `STATISTICAL_ROBUSTNESS.csv`.
-
-### Level 3: end-to-end SLAM replay — not provided
-
-The package does not contain the instrumented ORB-SLAM2-derived runtime, dataset
-images, ground truth, association files, ORB vocabulary, semantic inputs,
-compiled libraries, or full raw run directories. It therefore cannot recreate
-the CSV files from sensor data. Such reproduction requires a separately licensed
-runtime release and source datasets obtained from their maintainers.
-
-## Generated outputs
-
-- `scene_budget_recomputed.csv`
-- `b5_b10_response.csv`
-- `runtime_correlations.csv`
-- `work_response.png`
-- `budget_vs_poseopt_runtime.png`
-- `realized_work_vs_runtime.png`
-- `accuracy_vs_budget.png`
-- `diagnostic_stop_and_decay.png`
-- `reproduction_summary.json`
-
-These are derived outputs. Delete or replace `generated/` only in a working copy,
-then rerun the script to compare hashes and values.
-
-## Interpretation constraints
-
-1. Do not treat 9,480 invocations as 9,480 independent scene repetitions.
-2. Do not pool the diagnostic B10 batch with the 60 formal runs.
-3. Do not infer a universal optimal budget from four short clips.
-4. Do not interpret recorded offline processing intervals as deadline compliance
-   or live real-time capability.
-5. Do not interpret non-monotonic ATE/RPE values as a new optimization method.
-
-## Integrity
-
-Run:
-
-```bash
-sha256sum -c SHA256SUMS
-```
-
-The manifest covers documentation, code, inputs, and verified generated outputs.
+The root `SHA256SUMS` covers the current main-branch repository files, including this documentation clarification. Each published tag retains its own unchanged tree and manifests. No fixed tag, historical branch, original data file or computational source is moved or overwritten by this clarification. Select the manuscript's fixed tag for source identity; use these root documents to distinguish the releases.

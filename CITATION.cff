@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the associated manuscript; no publication DOI is assigned here."
+message: "This record identifies the final Robotica V2 software in final_robotica_v2, not the earlier V1 analysis package. Cite the associated manuscript; no publication DOI is assigned here."
 authors:
   - family-names: Dong
     given-names: Jianing
@@ -8,3 +8,6 @@ authors:
 title: "Realized Workload Evaluation and Stopping-State-Aware Budget Response Analysis for RGB-D SLAM Pose Optimization"
 type: software
 license: GPL-3.0-or-later
+version: "2.0.0"
+repository-code: "https://github.com/1140829518-crypto/pose-budget-realized-work/tree/bsrw-robotica-v2.0.0/final_robotica_v2"
+url: "https://github.com/1140829518-crypto/pose-budget-realized-work/releases/tag/bsrw-robotica-v2.0.0"

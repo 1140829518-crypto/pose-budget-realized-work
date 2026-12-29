@@ -1,38 +1,15 @@
-# Data availability
+# Data availability — separate V2 and V1 evidence
 
-## Included
+## Current Robotica V2
 
-This release includes author-generated derived tabular records necessary to
-reproduce the paper's main offline summaries and figures:
+For **Realized Workload Evaluation and Stopping-State-Aware Budget Response Analysis for RGB-D SLAM Pose Optimization**, the experimental data and supporting records underlying the findings are available from the corresponding author upon reasonable request. The source code and analysis scripts are public at [final_robotica_v2, tag bsrw-robotica-v2.0.0](https://github.com/1140829518-crypto/pose-budget-realized-work/tree/bsrw-robotica-v2.0.0/final_robotica_v2); this does **not** assert that all original experimental data are public.
 
-- formal run-level results;
-- formal invocation-level work and optimizer-core timing;
-- scene--budget summaries and robustness tables;
-- separate diagnostic stop labels and per-iteration measurements;
-- experiment environment metadata without local filesystem paths.
+The V2 evidence distinguishes 24 development and 16 held-out fixed problems, 160 problem–budget cells, 144 mechanism replays, 31,508 online round records and 7,877 pose-optimization calls. These are different units, not interchangeable sample counts. The six COUNT_ONLY cost runs are a subset of 12 formal runs; the separate 12 OFF natural-variation runs are not extra formal runs. Do not substitute the older V1 CSVs for these supporting records.
 
-The exact licensed paths are listed in `LICENSE_SCOPE.md` and are available
-under CC BY 4.0.
+No new original RGB/depth images, ground-truth files, association lists, vocabulary, weights or private runtime/snapshot records are distributed by this code release. Obtain public source datasets from their maintainers under their own terms, including [TUM RGB-D](https://cvg.cit.tum.de/data/datasets/rgbd-dataset). Availability of particular supporting records remains subject to the underlying licences and the corresponding author's actual provision.
 
-## Not included
+## Historical V1 data already in this repository
 
-- TUM RGB-D images, depth maps, ground-truth source files, or associations;
-- original run directories, trajectories, raw logs, binaries, or
-  dynamic-library snapshots;
-- YOLO detections, models, or weights;
-- Paper1 datasets or experiment outputs.
+Root `data/formal/`, `data/diagnostic/`, `generated/`, `PROVENANCE.csv` and the associated V1 tables describe the earlier data-analysis release: 60 short-clip formal runs and 9,480 pose-optimization invocation records. They retain their original file-scoped CC BY 4.0/MIT arrangements in `LICENSE_SCOPE.md`; those grants do not automatically cover the V2 runtime or records supplied separately.
 
-Original TUM data must be obtained under the dataset maintainer's terms from:
-
-https://cvg.cit.tum.de/data/datasets/rgbd-dataset
-
-## Provenance boundary
-
-The formal CSV files are byte-identical copies of the frozen Paper2 experiment
-summaries. Diagnostic CSV files are byte-identical copies of the separate
-saturation-diagnostic aggregation. Files containing personal absolute paths or
-internal machine commands were intentionally excluded. `PROVENANCE.csv` records
-the source-relative path and SHA-256 digest of each copied input.
-
-No permanent archive DOI exists at this release. Add one only after the authors
-create and approve an archive record.
+The original V1 data-availability statement is preserved verbatim in [docs/legacy_v1/DATA_AVAILABILITY.md](docs/legacy_v1/DATA_AVAILABILITY.md). V1 and V2 counts, paper titles and input records must not be pooled. No publication or archive DOI is invented here.
